@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description" content="CoCo-IR: Contextual Composed Image Retrieval — multi-turn, interactive composed image retrieval powered by a large multimodal model.">
+  <meta name="keywords" content="Composed Image Retrieval, Multi-Turn Retrieval, Interactive Visual Search, Large Multimodal Model, Contrastive Embedding">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoCo-IR: Contextual Composed Image Retrieval</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="icon" href="./static/images/favicon.png">
+
+  <style>
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .publication-title {
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .publication-authors .author-block a {
+      color: #2980b9;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .publication-authors .author-block a:hover {
+      color: #3498db;
+    }
+
+    .teaser {
+      background-color: #ffffff;
+      padding: 2rem 0;
+      border-top: 1px solid #e0e0e0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .teaser .title {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #34495e;
+    }
+
+    .button.is-dark {
+      background-color: #34495e;
+      transition: background-color 0.3s ease;
+    }
+
+    .button.is-dark:hover {
+      background-color: #4a6278;
+    }
+
+    .section {
+      padding: 4rem 1.5rem;
+    }
+
+    .content-block {
+      padding-bottom: 2rem;
+      margin-bottom: 4rem;
+    }
+
+    .title.is-3 {
+      color: #34495e;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .content img {
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .table {
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+      background-color: #eaf1f8;
+    }
+
+    .table th, .table td {
+      vertical-align: middle;
+      text-align: center;
+    }
+
+    .table tbody tr:nth-child(even) {
+      background-color: #f7f9fb;
+    }
+
+    pre {
+      background-color: #2c3e50;
+      color: #ecf0f1;
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .footer {
+      background-color: #ecf0f1;
+      padding: 2rem 0;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">CoCo-IR: Contextual Composed Image Retrieval</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://shengcao-cao.github.io/">Shengcao Cao</a><sup>1,2</sup>,</span>
+            <span class="author-block">Tanmaya Shekhar Dabral<sup>2</sup>,</span>
+            <span class="author-block">Zhongli Ding<sup>2</sup>,</span>
+            <span class="author-block">Madhuri Shanbhogue<sup>2</sup>,</span>
+            <span class="author-block">Kaifeng Chen<sup>2</sup>,</span>
+            <br>
+            <span class="author-block">Zhe Li<sup>2</sup>,</span>
+            <span class="author-block">Mojtaba Seyedhosseini<sup>2</sup>,</span>
+            <span class="author-block"><a href="https://lgui.web.illinois.edu/">Liang-Yan Gui</a><sup>1</sup>,</span>
+            <span class="author-block"><a href="https://yxw.web.illinois.edu/">Yu-Xiong Wang</a><sup>1</sup></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>University of Illinois Urbana-Champaign,</span>
+            <span class="author-block"><sup>2</sup>Google DeepMind</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- TODO: replace href="#" with the arXiv link once available -->
+              <span class="link-block">
+                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="teaser">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-full-width has-text-centered">
+          <h2 class="title is-4"><i>Visual search is iterative &mdash; CoCo-IR lets users refine retrieval across turns, exactly where single-turn models break down.</i></h2>
+          <div style="margin-top: 2rem;">
+            <img src="./static/images/teaser.png" alt="CoCo-IR teaser: single-turn CIR vs. multi-turn contextual retrieval">
+          </div>
+          <p>
+            A standard single-turn CIR model handles an isolated instruction, but cannot follow an evolving dialogue. Even when a powerful external model (e.g., Gemini-2.5-Pro) <em>summarizes</em> the entire history into one prompt, context is inevitably compressed and retrieval fails. Our <strong>TIE</strong> model natively processes the full multi-turn context, resolving instructions that refer back to earlier images (e.g., &ldquo;the original viewpoint&rdquo;, &ldquo;the second image&rdquo;) within a single unified framework.
+          </p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <div class="columns is-centered content-block">
+      <div class="column is-full-width">
+        <h2 class="title is-3">📍 New Task: Contextual Composed Image Retrieval</h2>
+        <div class="content">
+          <p>
+            Real-world visual search is rarely a single command: users explore, refine, and change their minds. We introduce <strong>Contextual Composed Image Retrieval (CoCo-IR)</strong>, which reformulates instruction-based retrieval as an interactive, multi-turn dialogue. At each turn the model must interpret a new instruction against the <em>entire</em> interaction history (the initial image, every prior instruction, and every intermediate result), so a complex search goal can be decomposed into a sequence of simple, context-aware steps.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered content-block">
+      <div class="column is-full-width">
+        <h2 class="title is-3">🚀 New Model: Transformable Image Embedding (TIE)</h2>
+        <div class="content has-text-centered">
+          <img src="./static/images/arch.png" alt="Transformable Image Embedding (TIE) model architecture">
+          <p>
+            <strong>TIE</strong> unifies multimodal comprehension and embedding generation in a single Large Multimodal Model. A dedicated <code>&lt;EMB&gt;</code> token acts as a global information bottleneck that aggregates the full dialogue into a compact, query-aware embedding. A hybrid attention mask lets the embeddings evolve as the conversation unfolds: <em>full attention within each turn</em> for deep multimodal fusion, and <em>causal attention across turns</em> to respect temporal flow. The model is trained end-to-end with a contrastive objective.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered content-block">
+      <div class="column is-full-width">
+        <h2 class="title is-3">💎 Scalable, Autonomous Data Engine</h2>
+        <div class="content has-text-centered">
+          <img src="./static/images/self-reflect.png" alt="LMM self-reflection scores instruction and image-pair quality">
+          <p>
+            No large-scale multi-turn retrieval dataset exists, and manual annotation is prohibitively expensive. Our fully autonomous, LMM-powered data engine generates high-quality data through <strong>self-reflection</strong>: an LMM proposes a transformation instruction and then scores its own quality and ambiguity, letting us filter for only the cleanest examples.
+          </p>
+          <img src="./static/images/negative.png" alt="LMM verifier mines hard negatives that look similar but fail the instruction">
+          <p>
+            To learn fine-grained distinctions, the engine uses LMMs as <strong>verifiers</strong> to mine challenging hard negatives: images that look visually similar to the target but fail the instruction. The result is a high-quality dataset that reaches state-of-the-art performance with roughly <strong>14&times; fewer</strong> training samples than prior work.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered content-block">
+      <div class="column is-full-width">
+        <h2 class="title is-3">🏆 New SOTA: Single-Turn <i>and</i> Multi-Turn</h2>
+        <div class="content">
+          <p>
+            TIE first sets a new state of the art on standard <strong>single-turn</strong> CIR benchmarks, reaching <strong>39.4 mAP@5 on CIRCO</strong> and <strong>38.7 R@1 on CIRR</strong>, proving its representations are strong even before any multi-turn context comes into play.
+          </p>
+          <p>
+            The real story, however, is <strong>multi-turn</strong>. On the new CoCo-IR benchmark, prior CIR models must be adapted with proxy inputs, and they collapse as the dialogue deepens, even when given an oracle Gemini-2.5-Pro summary of the full history. TIE instead ingests the entire context natively and stays robust, keeping the gap wide all the way to the fourth turn.
+          </p>
+          <div class="has-text-centered">
+            <img src="./static/images/multi_turn_curve.png" alt="Recall@1 across turns: TIE stays robust while adapted baselines drop off" style="max-width: 680px; width: 100%;">
+            <p>
+              Recall@1 across turns. The best baseline is shown under three adaptation strategies; all degrade sharply with depth, while TIE&rsquo;s native full-context modeling holds up. Multi-turn visual dialogue cannot be losslessly compressed into a single text prompt.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">📚 BibTeX</h2>
+    <pre><code>@inproceedings{cao2026cocoir,
+  title={CoCo-IR: Contextual Composed Image Retrieval},
+  author={Shengcao Cao and Tanmaya Shekhar Dabral and Zhongli Ding and Madhuri Shanbhogue and Kaifeng Chen and Zhe Li and Mojtaba Seyedhosseini and Liang-Yan Gui and Yu-Xiong Wang},
+  booktitle={ECCV},
+  year={2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content has-text-centered">
+          <p>
+            This website is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>,
+            licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
