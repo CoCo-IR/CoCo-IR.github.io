@@ -151,9 +151,8 @@
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- TODO: replace href="#" with the arXiv link once available -->
               <span class="link-block">
-                <a href="#" class="external-link button is-normal is-rounded is-dark">
+                <a href="https://arxiv.org/abs/2608.05149" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="ai ai-arxiv"></i></span>
                   <span>arXiv</span>
                 </a>
@@ -231,6 +230,12 @@
           <p>
             TIE first sets a new state of the art on standard <strong>single-turn</strong> CIR benchmarks, reaching <strong>39.4 mAP@5 on CIRCO</strong> and <strong>38.7 R@1 on CIRR</strong>, proving its representations are strong even before any multi-turn context comes into play.
           </p>
+          <div class="has-text-centered">
+            <img src="./static/images/single_turn_bar.png" alt="Single-turn CIR comparison across FIQ, CIRR, and CIRCO" style="max-width: 620px; width: 100%;">
+            <p>
+              Single-turn CIR across three benchmarks. TIE is the most consistent method, leading on CIRR and CIRCO and staying competitive on FIQ, whereas prior methods excel on one benchmark but fall behind on others.
+            </p>
+          </div>
           <p>
             The real story, however, is <strong>multi-turn</strong>. On the new CoCo-IR benchmark, prior CIR models must be adapted with proxy inputs, and they collapse as the dialogue deepens, even when given an oracle Gemini-2.5-Pro summary of the full history. TIE instead ingests the entire context natively and stays robust, keeping the gap wide all the way to the fourth turn.
           </p>
